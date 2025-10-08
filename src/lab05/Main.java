@@ -34,22 +34,28 @@ public class Main extends Application {
         
         System.out.println("Enter 1 for Task01 or Enter 2 for Task02: ");
         
-        if (sc.nextLine().equals("1")) {
-            Task01 task01 = new Task01();
-            
-            BorderPane root = new BorderPane();
-            root.setCenter(task01.getVBox());
-            root.setPadding(new Insets(20));
+//        Task01 task01 = new Task01();
+//            
+//        BorderPane root = new BorderPane();
+//        root.setCenter(task01.getVBox());
+//        root.setPadding(new Insets(20));
+//        
+//        Scene scene = new Scene(root, 800, 400);
+//        
+//        stage.setScene(scene);
+//        stage.setTitle("Bag Order Form");
+//        stage.show();
         
-            Scene scene = new Scene(root, 800, 400);
-        
-            stage.setScene(scene);
-            stage.setTitle("Bag Order Form");
-            stage.show();
-        } else if (sc.nextLine().equals("2")) {
+        Task02 task02 = new Task02();
             
-        } else {
-            System.out.println("Invalid option. Please enter 1 or 2.");
-        }
+        BorderPane root = new BorderPane();
+        root.setCenter(task02.getGridPane());
+        root.setPadding(new Insets(20));
+        
+        Scene scene = new Scene(root, 800, 800);
+        
+        stage.setScene(scene);
+        stage.setTitle("Restaurant Bill Calculator");
+        stage.show();
     }
 }

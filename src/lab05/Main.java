@@ -6,11 +6,13 @@
  */
 package lab05;
 
-import java.util.Scanner;
 import javafx.application.Application;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -30,32 +32,44 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        Scanner sc = new Scanner(System.in);
+        Button task01Btn = new Button("Open Task01");
+        Button task02Btn = new Button("Open Task02");
         
-        System.out.println("Enter 1 for Task01 or Enter 2 for Task02: ");
-        
-//        Task01 task01 = new Task01();
-//            
-//        BorderPane root = new BorderPane();
-//        root.setCenter(task01.getVBox());
-//        root.setPadding(new Insets(20));
-//        
-//        Scene scene = new Scene(root, 800, 400);
-//        
-//        stage.setScene(scene);
-//        stage.setTitle("Bag Order Form");
-//        stage.show();
-        
-        Task02 task02 = new Task02();
+        task01Btn.setOnAction(e -> {
+            Task01 task01 = new Task01();
+
+            BorderPane root = new BorderPane();
+            root.setCenter(task01.getVBox());
+            root.setPadding(new Insets(20));
+
+            Scene scene = new Scene(root, 800, 400);
             
-        BorderPane root = new BorderPane();
-        root.setCenter(task02.getGridPane());
-        root.setPadding(new Insets(20));
+            stage.setScene(scene);
+            stage.setTitle("Bag Order Form");
+            stage.show();
+        });
         
-        Scene scene = new Scene(root, 800, 800);
+        task02Btn.setOnAction(e -> {
+            Task02 task02 = new Task02();
+
+            BorderPane root = new BorderPane();
+            root.setCenter(task02.getGridPane());
+            root.setPadding(new Insets(20));
+
+            Scene scene = new Scene(root, 800, 600);
+            stage.setScene(scene);
+            stage.setTitle("Restaurant Bill Calculator");
+            stage.show();
+        });
+        
+        VBox root = new VBox(20, task01Btn, task02Btn);
+        root.setPadding(new Insets(50));
+        root.setAlignment(Pos.CENTER);
+        
+        Scene scene = new Scene(root, 400, 200);
         
         stage.setScene(scene);
-        stage.setTitle("Restaurant Bill Calculator");
+        stage.setTitle("Choose Task");
         stage.show();
     }
 }
